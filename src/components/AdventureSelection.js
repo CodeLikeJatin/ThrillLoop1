@@ -2,7 +2,7 @@ import { h } from "../utils/h.js";
 import { ADVENTURES } from "../data/adventures.js";
 import { AdventureCard } from "./AdventureCard.js";
 
-export function AdventureSelection({ onLearnMore, onExperience, onWatchRealPov, compact = false }) {
+export function AdventureSelection({ onLearnMore, onExperience, onWatchRealPov, onShareTrip, compact = false }) {
   return h(
     "section",
     { className: compact ? "section" : "page-wrap", id: "adventures-section" },
@@ -20,7 +20,7 @@ export function AdventureSelection({ onLearnMore, onExperience, onWatchRealPov, 
         ),
         h(
           "p",
-          { style: { color: "#A0A0A0", maxWidth: "420px", fontSize: "0.94rem" } },
+          { style: { color: "#AAA79F", maxWidth: "420px", fontSize: "0.94rem" } },
           "Select an adventure to inspect its safety gear, thrill ratings, and launch your personalized squad movie."
         )
       ),
@@ -33,7 +33,8 @@ export function AdventureSelection({ onLearnMore, onExperience, onWatchRealPov, 
             adventure: adv,
             onLearnMore,
             onExperience,
-            onWatchRealPov
+            onWatchRealPov,
+            onShareTrip
           })
         )
       )

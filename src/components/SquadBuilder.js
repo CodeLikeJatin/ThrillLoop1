@@ -78,11 +78,10 @@ export function SquadBuilder({
       h(
         "div",
         { className: "squad-layout" },
-        // Left Column: Squad Name & Add Member Form
         h(
           "div",
           { className: "glass-card", style: { padding: "28px" } },
-          h("label", { style: { display: "block", fontWeight: 700, marginBottom: "8px" } }, "1. Squad or Group Name"),
+          h("label", { style: { display: "block", fontWeight: 700, marginBottom: "8px", color: "#E8E5DF" } }, "1. Squad or Group Name"),
           h("input", {
             type: "text",
             className: "input-field",
@@ -93,7 +92,7 @@ export function SquadBuilder({
           h(
             "form",
             { onSubmit: handleAddMember, style: { marginTop: "26px" } },
-            h("label", { style: { display: "block", fontWeight: 700, marginBottom: "12px" } }, "2. Add Squad Member"),
+            h("label", { style: { display: "block", fontWeight: 700, marginBottom: "12px", color: "#E8E5DF" } }, "2. Add Squad Member"),
             h("input", {
               type: "text",
               className: "input-field",
@@ -109,9 +108,9 @@ export function SquadBuilder({
                   style: {
                     padding: "10px 14px",
                     borderRadius: "8px",
-                    background: "rgba(255,70,70,0.16)",
-                    border: "1px solid rgba(255,70,70,0.45)",
-                    color: "#ffb3b3",
+                    background: "rgba(180, 60, 60, 0.2)",
+                    border: "1px solid rgba(220, 90, 90, 0.45)",
+                    color: "#f5b4b4",
                     fontSize: "0.85rem",
                     marginBottom: "12px"
                   }
@@ -141,13 +140,12 @@ export function SquadBuilder({
             )
           )
         ),
-        // Right Column: Live Squad Preview & Generate CTA
         h(
           "div",
           { className: "glass-card", style: { padding: "28px" } },
           h("div", { className: "section-kicker" }, "LIVE SQUAD PREVIEW"),
-          h("h3", { style: { fontSize: "1.6rem", marginBottom: "6px" } }, squadName.trim() || "Your Squad Name"),
-          h("p", { style: { color: "#A0A0A0", fontSize: "0.9rem", marginBottom: "20px" } }, `${members.length} member${members.length === 1 ? "" : "s"} starring in ${adventure.name}`),
+          h("h3", { style: { fontSize: "1.6rem", marginBottom: "6px", color: "#E8E5DF" } }, squadName.trim() || "Your Squad Name"),
+          h("p", { style: { color: "#AAA79F", fontSize: "0.9rem", marginBottom: "20px" } }, `${members.length} member${members.length === 1 ? "" : "s"} starring in ${adventure.name}`),
           members.length === 0
             ? h(
                 "div",
@@ -156,8 +154,9 @@ export function SquadBuilder({
                     padding: "36px 20px",
                     textAlign: "center",
                     borderRadius: "14px",
-                    border: "1px dashed rgba(255,255,255,0.2)",
-                    color: "#A0A0A0",
+                    border: "1px dashed #3A403D",
+                    background: "#202524",
+                    color: "#AAA79F",
                     marginBottom: "24px"
                   }
                 },
@@ -181,8 +180,8 @@ export function SquadBuilder({
                       style: {
                         padding: "12px",
                         borderRadius: "12px",
-                        background: "rgba(255,255,255,0.04)",
-                        border: "1px solid rgba(255,118,43,0.4)",
+                        background: "#202524",
+                        border: "1px solid #3A403D",
                         textAlign: "center"
                       }
                     },
@@ -193,18 +192,18 @@ export function SquadBuilder({
                           width: "64px",
                           height: "64px",
                           borderRadius: "12px",
-                          background: "linear-gradient(135deg, #FF762B, #FF4D00)",
+                          background: "linear-gradient(135deg, #153D2D, #1E523C)",
                           display: "grid",
                           placeItems: "center",
                           fontWeight: 900,
                           fontSize: "1.5rem",
-                          color: "#fff",
+                          color: "#E8E5DF",
                           margin: "0 auto 8px"
                         }
                       },
                       (m.name || "?").trim().charAt(0).toUpperCase()
                     ),
-                    h("div", { style: { fontWeight: 700, fontSize: "0.86rem", wordBreak: "break-word" } }, m.name || "Unnamed")
+                    h("div", { style: { fontWeight: 700, fontSize: "0.86rem", wordBreak: "break-word", color: "#E8E5DF" } }, m.name || "Unnamed")
                   )
                 )
               ),
@@ -221,7 +220,7 @@ export function SquadBuilder({
           !canGenerate &&
             h(
               "p",
-              { style: { color: "#A0A0A0", fontSize: "0.8rem", marginTop: "10px", textAlign: "center" } },
+              { style: { color: "#858780", fontSize: "0.8rem", marginTop: "10px", textAlign: "center" } },
               "Enter a squad name and add at least 1 member."
             )
         )

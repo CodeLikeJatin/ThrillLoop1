@@ -1,28 +1,41 @@
-import { h } from "../utils/h.js";
+import { h, useEffect, useRef } from "../utils/h.js";
+import { registerThreeCard } from "../utils/threeCardEngine.js";
 
-export function AdventureCard({ adventure, onLearnMore, onExperience, onWatchRealPov }) {
+export function AdventureCard({ adventure, onLearnMore, onExperience, onWatchRealPov, onShareTrip }) {
+  const cardRef = useRef(null);
+  const mediaRef = useRef(null);
+
+  useEffect(() => {
+    return registerThreeCard(cardRef.current, mediaRef.current);
+  }, []);
+
   return h(
     "article",
     {
+      ref: cardRef,
       className: "glass-card adventure-card",
       onClick: () => onLearnMore(adventure)
     },
     h(
       "div",
       { className: "card-preview" },
-      h("video", {
-        src: adventure.videoSrc,
-        autoPlay: true,
-        loop: true,
-        muted: true,
-        playsInline: true,
-        onTimeUpdate: (e) => {
-          if (adventure.clipMaxSeconds && e.currentTarget.currentTime >= adventure.clipMaxSeconds) {
-            e.currentTarget.currentTime = 0;
-          }
-        },
-        style: { width: "100%", height: "100%", objectFit: "cover", display: "block" }
-      }),
+      h(
+        "div",
+        { ref: mediaRef, className: "card-preview-media" },
+        h("video", {
+          src: adventure.videoSrc,
+          autoPlay: true,
+          loop: true,
+          muted: true,
+          playsInline: true,
+          onTimeUpdate: (e) => {
+            if (adventure.clipMaxSeconds && e.currentTarget.currentTime >= adventure.clipMaxSeconds) {
+              e.currentTarget.currentTime = 0;
+            }
+          },
+          style: { width: "100%", height: "100%", objectFit: "cover", display: "block" }
+        })
+      ),
       h(
         "div",
         { className: "card-badge-row" },
@@ -70,9 +83,22 @@ export function AdventureCard({ adventure, onLearnMore, onExperience, onWatchRea
               e.stopPropagation();
               onWatchRealPov(adventure);
             },
-            style: { width: "100%", marginTop: "8px", borderColor: "rgba(255, 118, 43, 0.4)" }
+            style: { width: "100%", marginTop: "8px", borderColor: "#3A403D" }
           },
           "🎥 Watch Real-Life POV (Fullscreen)"
+        ),
+      onShareTrip &&
+        h(
+          "button",
+          {
+            className: "btn-secondary btn-sm share-trip-btn",
+            onClick: (e) => {
+              e.stopPropagation();
+              onShareTrip(adventure);
+            },
+            style: { width: "100%", marginTop: "8px", borderColor: "#3A403D" }
+          },
+          "↗ Share Trip"
         )
     )
   );

@@ -45,7 +45,7 @@ export function RealPovModal({ adventure, onClose }) {
         width: "100vw",
         height: "100dvh",
         zIndex: 300,
-        background: "#050505",
+        background: "#171B1B",
         display: "flex",
         flexDirection: "column",
         overflow: "hidden"
@@ -59,8 +59,9 @@ export function RealPovModal({ adventure, onClose }) {
           justifyContent: "space-between",
           alignItems: "center",
           padding: "14px 22px",
-          background: "rgba(15, 15, 15, 0.92)",
-          borderBottom: "1px solid rgba(255, 255, 255, 0.12)"
+          background: "#202524",
+          borderBottom: "1px solid #3A403D",
+          color: "#E8E5DF"
         }
       },
       h(
@@ -78,7 +79,7 @@ export function RealPovModal({ adventure, onClose }) {
     ),
     h(
       "div",
-      { style: { flex: 1, width: "100%", display: "flex", alignItems: "center", justifyContent: "center", background: "#000", overflow: "hidden" } },
+      { style: { flex: 1, width: "100%", display: "flex", alignItems: "center", justifyContent: "center", background: "#0b1a13", overflow: "hidden" } },
       h("video", {
         ref: videoRef,
         src: adventure.videoSrc,
