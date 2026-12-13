@@ -56,7 +56,7 @@ export function AdventureDetails({ adventure, onBack, onCustomizeSquad, onWatchR
           ),
           h("div", { className: "section-kicker" }, adventure.tagline),
           h("h1", { className: "section-title" }, adventure.name),
-          h("p", { style: { color: "#AAA79F", maxWidth: "660px", marginTop: "6px" } }, adventure.shortDesc)
+          h("p", { style: { color: "var(--text-secondary)", maxWidth: "660px", marginTop: "6px" } }, adventure.shortDesc)
         ),
         h(
           "div",
