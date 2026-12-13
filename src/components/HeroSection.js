@@ -33,19 +33,9 @@ export function HeroSection({ onExplore, onHowItWorks }) {
     };
     rafId = requestAnimationFrame(loop);
 
-    const onScroll = () => {
-      if (reduced || !heroRef.current) return;
-      const y = window.scrollY || 0;
-      const ratio = Math.min(1, y / Math.max(window.innerHeight || 700, 1));
-      heroRef.current.style.setProperty("--hero-scroll", ratio.toFixed(4));
-    };
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-
     return () => {
       if (rafId) cancelAnimationFrame(rafId);
       window.removeEventListener("resize", resize);
-      window.removeEventListener("scroll", onScroll);
     };
   }, []);
 

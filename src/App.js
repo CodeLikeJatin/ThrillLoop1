@@ -12,7 +12,6 @@ import { ShareTripModal } from "./components/ShareTripModal.js";
 import { BookingModal } from "./components/BookingModal.js";
 import { Footer } from "./components/Footer.js";
 import { ThreeCursor } from "./components/ThreeCursor.js";
-import { ThreeBackdrop } from "./components/ThreeBackdrop.js";
 
 function HowItWorksSection({ onExplore }) {
   const steps = [
@@ -25,7 +24,7 @@ function HowItWorksSection({ onExplore }) {
   return h(
     "section",
     {
-      className: "section scroll-reveal",
+      className: "section",
       id: "how-it-works",
       style: {
         background: "#202524",
@@ -38,7 +37,7 @@ function HowItWorksSection({ onExplore }) {
       { className: "container" },
       h(
         "div",
-        { className: "section-header scroll-reveal" },
+        { className: "section-header" },
         h(
           "div",
           null,
@@ -53,7 +52,7 @@ function HowItWorksSection({ onExplore }) {
         steps.map((s) =>
           h(
             "div",
-            { className: "glass-card step-card scroll-reveal", key: s.num },
+            { className: "glass-card step-card", key: s.num },
             h("div", { className: "step-num" }, s.num),
             h("h3", { style: { fontSize: "1.2rem", marginBottom: "8px", color: "#E8E5DF" } }, s.title),
             h("p", { style: { color: "#AAA79F", fontSize: "0.92rem" } }, s.desc)
@@ -92,35 +91,6 @@ export function App() {
     });
   }, [selectedAdventure, squadName, members]);
 
-  // Scroll-triggered reveal animations
-  useEffect(() => {
-    const els = Array.from(document.querySelectorAll(".scroll-reveal"));
-    if (!els.length) return;
-
-    const reduced =
-      typeof window.matchMedia === "function" &&
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-    if (reduced || typeof IntersectionObserver === "undefined") {
-      els.forEach((el) => el.classList.add("is-visible"));
-      return;
-    }
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("is-visible");
-          }
-        });
-      },
-      { threshold: 0.12, rootMargin: "0px 0px -40px 0px" }
-    );
-
-    els.forEach((el) => observer.observe(el));
-    return () => observer.disconnect();
-  }, [view]);
-
   const scrollToTop = () => window.scrollTo({ top: 0 });
 
   const handleNavigate = (nextView) => {
@@ -149,7 +119,6 @@ export function App() {
   return h(
     Fragment,
     null,
-    h(ThreeBackdrop),
     h(ThreeCursor),
     h(Navbar, {
       currentView: view,
