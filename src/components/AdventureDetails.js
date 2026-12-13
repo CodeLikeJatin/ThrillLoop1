@@ -2,6 +2,7 @@ import { h, useState } from "../utils/h.js";
 import { SafetyDashboard } from "./SafetyDashboard.js";
 import { ThrillStatistics } from "./ThrillStatistics.js";
 
+const BUCKETLISTT_TEAM_TAG = "404SleepNotFound";
 const BUCKETLISTT_FALLBACK_URL = "https://www.bucketlistt.com/";
 
 const BUCKETLISTT_CATEGORY_URLS = {
@@ -13,7 +14,12 @@ const BUCKETLISTT_CATEGORY_URLS = {
 };
 
 export function getBucketlisttCategoryUrl(adventure) {
-  return BUCKETLISTT_CATEGORY_URLS[adventure?.id] || BUCKETLISTT_FALLBACK_URL;
+  const baseUrl = BUCKETLISTT_CATEGORY_URLS[adventure?.id] || BUCKETLISTT_FALLBACK_URL;
+  const url = new URL(baseUrl);
+  url.searchParams.set("utm_source", BUCKETLISTT_TEAM_TAG);
+  url.searchParams.set("ref", BUCKETLISTT_TEAM_TAG);
+  url.searchParams.set("team", BUCKETLISTT_TEAM_TAG);
+  return url.toString();
 }
 
 export function AdventureDetails({ adventure, onBack, onCustomizeSquad, onWatchRealPov, onShareTrip }) {
