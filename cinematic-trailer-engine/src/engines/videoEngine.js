@@ -58,9 +58,9 @@ export function renderTrailerFrame({
       : 1.0;
     const vw = videoEl.videoWidth;
     const vh = videoEl.videoHeight;
-    const coverScale = Math.max(width / vw, height / vh) * scale;
-    const dw = vw * coverScale;
-    const dh = vh * coverScale;
+    const containScale = Math.min(width / vw, height / vh) * scale;
+    const dw = vw * containScale;
+    const dh = vh * containScale;
     const dx = (width - dw) / 2;
     const dy = (height - dh) / 2;
     ctx.globalAlpha = showOverlays && sceneState.scene.id === "intro" ? 0.35 : 1;
