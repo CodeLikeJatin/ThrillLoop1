@@ -15,7 +15,7 @@ export function Navbar({ currentView, onNavigate, selectedAdventure, squadName }
           "aria-label": "THRILLLOOP Home"
         },
         h("span", { className: "brand-mark" }, "TL"),
-        h("span", null, "THRILL", h("span", { style: { color: "#FF762B" } }, "LOOP"))
+        h("span", null, "THRILL", h("span", { style: { color: "#86AF99" } }, "LOOP"))
       ),
       h(
         "nav",

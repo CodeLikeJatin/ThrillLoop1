@@ -12,9 +12,9 @@ export function CinematicPlayer({ adventure, squadName, members }) {
     members,
     selectedTheme: {
       name: adventure.name,
-      accentColor: adventure.accent || "#FF762B",
-      backgroundColor: "#080808",
-      textColor: "#FFFFFF"
+      accentColor: "#86AF99",
+      backgroundColor: "#171B1B",
+      textColor: "#E8E5DF"
     },
     videoClips: adventure.trailerClips || [
       {

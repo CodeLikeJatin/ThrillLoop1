@@ -46,7 +46,7 @@ export function InteractiveHotspots({
           style: { left: `${hs.x}%`, top: `${hs.y}%` },
           onClick: () => onSelectHotspot(hs)
         },
-        h("span", { style: { color: "#FF762B" } }, "●"),
+        h("span", { style: { color: "#86AF99" } }, "●"),
         h("span", null, hs.label)
       )
     ),
@@ -67,9 +67,9 @@ export function InteractiveHotspots({
               "✕ Close"
             )
           ),
-          h("h3", { style: { fontSize: "1.35rem", marginBottom: "8px" } }, activeHotspot.title),
-          h("p", { style: { color: "#E0E0E0", fontSize: "0.95rem", marginBottom: "10px" } }, activeHotspot.description),
-          h("p", { style: { color: "#A0A0A0", fontSize: "0.86rem", marginBottom: "18px" } }, activeHotspot.details),
+          h("h3", { style: { fontSize: "1.35rem", marginBottom: "8px", color: "#E8E5DF" } }, activeHotspot.title),
+          h("p", { style: { color: "#E8E5DF", fontSize: "0.95rem", marginBottom: "10px" } }, activeHotspot.description),
+          h("p", { style: { color: "#AAA79F", fontSize: "0.86rem", marginBottom: "18px" } }, activeHotspot.details),
           h(
             "button",
             { className: "btn-primary btn-sm", onClick: onCloseHotspot, style: { width: "100%" } },

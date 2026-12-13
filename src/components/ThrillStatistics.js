@@ -1,21 +1,6 @@
-import { h, useEffect, useRef } from "../utils/h.js";
+import { h } from "../utils/h.js";
 
 export function ThrillStatistics({ stats }) {
-  const wrapRef = useRef(null);
-
-  useEffect(() => {
-    if (!window.gsap || !wrapRef.current) return;
-    const ctx = window.gsap.context(() => {
-      window.gsap.from(".stat-fill", {
-        width: 0,
-        duration: 0.9,
-        stagger: 0.1,
-        ease: "power2.out"
-      });
-    }, wrapRef);
-    return () => ctx.revert();
-  }, [stats]);
-
   const bars = [
     { label: "Thrill Rating", value: stats.thrillRating },
     { label: "Adrenaline Factor", value: stats.adrenalineFactor },
@@ -24,7 +9,7 @@ export function ThrillStatistics({ stats }) {
 
   return h(
     "div",
-    { ref: wrapRef },
+    null,
     h(
       "div",
       { className: "disclaimer-banner" },
@@ -45,7 +30,7 @@ export function ThrillStatistics({ stats }) {
               "div",
               { className: "stat-bar-head" },
               h("span", null, b.label),
-              h("span", { style: { color: "#FF762B" } }, `${b.value} / 10`)
+              h("span", { style: { color: "#86AF99", fontWeight: 700 } }, `${b.value} / 10`)
             ),
             h(
               "div",

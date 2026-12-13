@@ -19,7 +19,7 @@ export function MemberCard({
         style: {
           display: "grid",
           placeItems: "center",
-          background: "linear-gradient(135deg, #FF762B, #FF4D00)",
+          background: "linear-gradient(135deg, #153D2D, #1E523C)",
           fontWeight: 900,
           fontSize: "1.35rem",
           color: "#fff"
