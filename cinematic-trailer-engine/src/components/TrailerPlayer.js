@@ -267,6 +267,8 @@ export function TrailerPlayer({
       ref: shellRef,
       className: `trailer-player-shell ${className}`,
       style: {
+        width: "100%",
+        maxWidth: "100%",
         borderRadius: "18px",
         overflow: "hidden",
         background: "#050505",

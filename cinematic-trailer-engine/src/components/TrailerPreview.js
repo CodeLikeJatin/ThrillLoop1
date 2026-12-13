@@ -19,7 +19,9 @@ export function TrailerPreview({
       style: {
         position: "relative",
         width: "100%",
+        maxWidth: "100%",
         aspectRatio: "16 / 9",
+        maxHeight: "75vh",
         background: "#000",
         overflow: "hidden"
       }
@@ -39,7 +41,7 @@ export function TrailerPreview({
         inset: 0,
         width: "100%",
         height: "100%",
-        objectFit: "cover",
+        objectFit: "contain",
         zIndex: 1,
         opacity: showVideoDirectly ? 1 : 0,
         display: "block",
@@ -55,6 +57,7 @@ export function TrailerPreview({
         zIndex: 2,
         width: "100%",
         height: "100%",
+        objectFit: "contain",
         display: showVideoDirectly ? "none" : "block",
         pointerEvents: "none"
       }
