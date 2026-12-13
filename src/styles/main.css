@@ -1245,3 +1245,241 @@ img {
     width: 100%;
   }
 }
+
+
+/* ==========================================================================
+   3D Visuals, Text Blend, Text Wrap & Circling Adventure Scroll
+   ========================================================================== */
+
+.three-backdrop-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.9;
+}
+
+#root > *:not(.three-backdrop-canvas) {
+  position: relative;
+  z-index: 1;
+}
+
+/* Text Blend & Text Wrap */
+.hero-title {
+  text-wrap: balance;
+  background: linear-gradient(135deg, #f6f4ef 10%, #d2e6db 52%, #86af99 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  mix-blend-mode: lighten;
+  filter: drop-shadow(0 8px 26px rgba(0, 0, 0, 0.45));
+}
+
+.hero-title .highlight {
+  background: linear-gradient(120deg, #86af99 0%, #e8e5df 60%, #c5b097 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.section-title,
+.card-title,
+.step-card h3 {
+  text-wrap: balance;
+}
+
+.text-blend-title {
+  background: linear-gradient(125deg, #e8e5df 15%, #b5d2c2 70%, #86af99 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  mix-blend-mode: screen;
+}
+
+.hero-subtitle,
+.card-desc,
+.step-card p,
+.text-wrap-pretty {
+  text-wrap: pretty;
+}
+
+.step-num {
+  mix-blend-mode: screen;
+}
+
+/* Hero 3D Scroll Parallax */
+.hero-section {
+  perspective: 1200px;
+  overflow: hidden;
+}
+
+.hero-content {
+  transform: translate3d(0, calc(var(--hero-scroll, 0) * -42px), 0)
+    rotateX(calc(var(--hero-scroll, 0) * 4deg));
+  transform-origin: center top;
+  transition: transform 0.08s linear;
+}
+
+.hero-bg-canvas {
+  transform: scale(calc(1 + var(--hero-scroll, 0) * 0.08))
+    translate3d(0, calc(var(--hero-scroll, 0) * 28px), 0);
+}
+
+/* Scroll-Triggered 3D Reveal Animations */
+.scroll-reveal {
+  opacity: 0;
+  transform: perspective(1000px) translate3d(0, 34px, -36px) rotateX(6deg);
+  transition: opacity 0.72s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.78s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.scroll-reveal.is-visible {
+  opacity: 1;
+  transform: perspective(1000px) translate3d(0, 0, 0) rotateX(0deg);
+}
+
+.steps-grid .step-card:nth-child(2) {
+  transition-delay: 0.08s;
+}
+.steps-grid .step-card:nth-child(3) {
+  transition-delay: 0.16s;
+}
+.steps-grid .step-card:nth-child(4) {
+  transition-delay: 0.24s;
+}
+
+/* 3D Circling Orbital Carousel for the 5 Adventures */
+.adventure-orbit-stage {
+  position: relative;
+  width: 100%;
+  max-width: 100%;
+  height: 530px;
+  perspective: 1500px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  cursor: grab;
+  user-select: none;
+  touch-action: pan-y;
+}
+
+.adventure-orbit-stage:active {
+  cursor: grabbing;
+}
+
+.orbit-text-ring {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: min(640px, 94vw);
+  height: min(640px, 94vw);
+  pointer-events: none;
+  opacity: 0.24;
+  z-index: 0;
+}
+
+.orbit-svg-text {
+  fill: var(--accent-green);
+  font-family: 'Outfit', sans-serif;
+  font-size: 13.5px;
+  font-weight: 700;
+  letter-spacing: 3.6px;
+  text-transform: uppercase;
+}
+
+.adventure-orbit-ring {
+  position: relative;
+  width: 340px;
+  height: 460px;
+  transform-style: preserve-3d;
+  z-index: 2;
+}
+
+.orbit-card-slot {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  transition: opacity 0.25s ease, filter 0.25s ease;
+  backface-visibility: hidden;
+}
+
+.orbit-card-slot:not(.is-front) {
+  filter: brightness(0.76) saturate(0.85);
+}
+
+.orbit-card-slot .adventure-card {
+  height: 100%;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+}
+
+.orbit-card-slot.is-front .adventure-card {
+  border-color: rgba(134, 175, 153, 0.65);
+  box-shadow: 0 28px 70px rgba(0, 0, 0, 0.65), 0 0 34px rgba(134, 175, 153, 0.16);
+}
+
+.orbit-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.orbit-dots {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+.orbit-dot {
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--border-color);
+  background: rgba(32, 37, 36, 0.72);
+  color: var(--text-secondary);
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.orbit-dot:hover {
+  border-color: var(--accent-green);
+  color: var(--text-primary);
+}
+
+.orbit-dot.active {
+  background: var(--accent-green);
+  border-color: var(--accent-green);
+  color: #171b1b;
+  font-weight: 700;
+}
+
+@media (max-width: 720px) {
+  .adventure-orbit-stage {
+    height: 490px;
+    perspective: 1100px;
+  }
+  .adventure-orbit-ring {
+    width: min(300px, 84vw);
+    height: 440px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scroll-reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .hero-content,
+  .hero-bg-canvas {
+    transform: none;
+    transition: none;
+  }
+}
