@@ -18,8 +18,8 @@ export const ADVENTURES = [
     thrillRating: 8.8,
     duration: "2–3 Hours (Real-World) · 30s POV Loop",
     videoSrc: "./assets/videos/rafting.mp4",
-    trailerVideoSrc: "./assets/videos/trailer-rafting.webm",
-    trailerTrimStart: 2,
+    trailerVideoSrc: "./assets/videos/trailer-rafting-15s.mp4",
+    trailerTrimStart: 0,
     audioSrc: "./assets/audio/rafting.wav",
     accent: "#29B6F6",
     overview: {
@@ -118,8 +118,8 @@ export const ADVENTURES = [
     thrillRating: 9.7,
     duration: "30 Mins (Real-World) · 30s POV Loop",
     videoSrc: "./assets/videos/bungee-custom.mp4",
-    trailerVideoSrc: "./assets/videos/trailer-bungee.webm",
-    trailerTrimStart: 14,
+    trailerVideoSrc: "./assets/videos/trailer-bungee-15s.mp4",
+    trailerTrimStart: 0,
     clipMaxSeconds: 30,
     audioSrc: "./assets/audio/bungee.wav",
     accent: "#FF5252",
@@ -206,8 +206,8 @@ export const ADVENTURES = [
     thrillRating: 8.5,
     duration: "20–45 Mins Flight · 30s POV Loop",
     videoSrc: "./assets/videos/paragliding-custom.mp4",
-    trailerVideoSrc: "./assets/videos/trailer-paragliding.webm",
-    trailerTrimStart: 12,
+    trailerVideoSrc: "./assets/videos/trailer-paragliding-15s.mp4",
+    trailerTrimStart: 0,
     audioSrc: "./assets/audio/paragliding.wav",
     accent: "#40C4FF",
     overview: {
@@ -293,24 +293,8 @@ export const ADVENTURES = [
     thrillRating: 8.2,
     duration: "1.5 Hours Course · 30s POV Loop",
     videoSrc: "./assets/videos/ziplining.mp4",
-    trailerVideoSrc: "./assets/videos/trailer-ziplining.webm",
-    trailerTrimStart: 10,
-    trailerClips: [
-      {
-        src: "./assets/videos/trailer-ziplining.webm",
-        startAt: 0,
-        endAt: 5,
-        trimStart: 10,
-        trimEnd: 15
-      },
-      {
-        src: "./assets/videos/ziplining.mp4",
-        startAt: 5,
-        endAt: 15,
-        trimStart: 0,
-        trimEnd: 10
-      }
-    ],
+    trailerVideoSrc: "./assets/videos/trailer-ziplining-15s.mp4",
+    trailerTrimStart: 0,
     audioSrc: "./assets/audio/ziplining.wav",
     accent: "#66BB6A",
     overview: {
@@ -396,7 +380,7 @@ export const ADVENTURES = [
     thrillRating: 7.4,
     duration: "1 Hour Flight · 30s POV Loop",
     videoSrc: "./assets/videos/balloon-custom.mp4",
-    trailerVideoSrc: "./assets/videos/balloon.mp4",
+    trailerVideoSrc: "./assets/videos/trailer-balloon-15s.mp4",
     trailerTrimStart: 0,
     audioSrc: "./assets/audio/balloon.wav",
     accent: "#FFB74D",
